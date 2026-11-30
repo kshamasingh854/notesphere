@@ -1,0 +1,87 @@
+
+name: NoteSphere CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    name: Build and Deploy NoteSphere
+    runs-on: self-hosted
+
+    env:
+      IMAGE_NAME: kshamasingh854/notesphere
+
+    steps:
+      # 1. Download source code
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      # 2. Build and test Java application
+      - name: Maven Build and Test
+        run: |
+          export PATH="/opt/maven/bin:$PATH"
+          java -version
+          mvn -version
+          mvn -B clean verify
+
+      # 3. Login to Docker Hub
+      - name: Docker Hub Login
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login \
+            --username "$DOCKERHUB_USERNAME" \
+            --password-stdin
+
+      # 4. Build and push Docker image
+      - name: Build and Push Docker Image
+        run: |
+          docker build -t "$IMAGE_NAME:$GITHUB_RUN_NUMBER" .
+          docker tag "$IMAGE_NAME:$GITHUB_RUN_NUMBER" "$IMAGE_NAME:latest"
+
+          docker push "$IMAGE_NAME:$GITHUB_RUN_NUMBER"
+          docker push "$IMAGE_NAME:latest"
+
+      # 5. Configure Kubernetes access
+      - name: Configure Kubernetes
+        env:
+          KUBECONFIG_BASE64: ${{ secrets.KUBECONFIG_BASE64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP"
+          printf '%s' "$KUBECONFIG_BASE64" | base64 --decode \
+            > "$RUNNER_TEMP/kubeconfig"
+
+          chmod 600 "$RUNNER_TEMP/kubeconfig"
+
+          echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+
+      # 6. Deploy application to Kubernetes
+      - name: Deploy NoteSphere
+        run: |
+          kubectl set image deployment/notesphere \
+            notesphere="$IMAGE_NAME:$GITHUB_RUN_NUMBER" \
+            -n default
+
+      # 7. Verify deployment
+      - name: Verify Kubernetes Deployment
+        run: |
+          kubectl rollout status deployment/notesphere \
+            -n default \
+            --timeout=180s
+
+          kubectl get pods -n default
+          kubectl get services -n default
+
+      # 8. Docker logout
+      - name: Docker Hub Logout
+        if: always()
+        run: docker logout
