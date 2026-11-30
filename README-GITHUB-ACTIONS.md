@@ -334,7 +334,6 @@ Add your actual screenshots below to demonstrate the complete CI/CD process.
 ### 1. GitHub Actions Workflow
 
 Shows the workflow execution and successful pipeline.
-
 ![GitHub Actions Workflow](screenshots/github-actions-workflow.png)
 
 ### 2. Self-Hosted Runner
@@ -342,6 +341,7 @@ Shows the workflow execution and successful pipeline.
 Shows the runner connected to GitHub and listening for jobs.
 
 ![Self Hosted Runner](screenshots/self-hosted-runner.png)
+
 
 ### 3. Maven Build
 
@@ -366,7 +366,6 @@ Shows the NoteSphere deployment and running pods.
 Shows the NoteSphere application accessible through the Kubernetes NodePort.
 
 ![NoteSphere Application](screenshots/notesphere-application.png)
-
 ---
 
 ## 12. Final Result
