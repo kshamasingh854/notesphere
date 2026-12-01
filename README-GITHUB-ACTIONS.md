@@ -329,40 +329,40 @@ GitHub Repository → Actions → NoteSphere CI/CD Pipeline.
 
 ## 11. Project Screenshots
 
-Add your actual screenshots below to demonstrate the complete CI/CD process.
+the actual screenshots below to demonstrate the complete CI/CD process.
 
 ### 1. GitHub Actions Workflow
 
-Shows the workflow execution and successful pipeline.
+the workflow execution and successful pipeline.
 ![GitHub Actions Workflow](screenshots/github-actions-workflow.png)
 
 ### 2. Self-Hosted Runner
 
-Shows the runner connected to GitHub and listening for jobs.
+the runner connected to GitHub and listening for jobs.
 
 ![Self Hosted Runner](screenshots/self-hosted-runner.png)
 
 ### 3. Maven Build
 
-Shows the successful Maven build and test execution.
+the successful Maven build and test execution.
 
 ![Maven Build](screenshots/maven-build.png)
 
 ### 4. Docker Hub Image
 
-Shows the NoteSphere Docker image pushed to Docker Hub.
+the NoteSphere Docker image pushed to Docker Hub.
 
 ![Docker Hub Image](screenshots/dockerhub-image.png)
 
 ### 5. Kubernetes Deployment
 
-Shows the NoteSphere deployment and running pods.
+the NoteSphere deployment and running pods.
 ![Kubernetes Deployment](screenshots/kubernetes-deployment.png)
 
 
 ### 6. Application Running in Browser
 
-Shows the NoteSphere application accessible through the Kubernetes NodePort.
+the NoteSphere application accessible through the Kubernetes NodePort.
 ![NoteSphere Application](screenshots/notesphere-application.png)
 ---
 
