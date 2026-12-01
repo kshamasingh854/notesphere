@@ -105,7 +105,7 @@ The Jenkins Controller manages the pipeline, while the Jenkins Agent runs the pi
 
 ### Successful Jenkins Pipeline
 
-The screenshot below shows the pipeline stages completed successfully.
+The pipeline stages completed successfully.
 
 ![Successful Jenkins pipeline](jenkins-pipeline.png)
 
@@ -143,7 +143,7 @@ The database username and password are provided to the application through a Kub
 
 ### Kubernetes Deployment Status
 
-The screenshot shows the NoteSphere Deployment ready, the application and database Pods running on the worker node, and the rollout completed successfully.
+The NoteSphere Deployment ready, the application and database Pods running on the worker node, and the rollout completed successfully.
 
 ![Kubernetes deployment and Pod status](kubernetes-status.png)
 
