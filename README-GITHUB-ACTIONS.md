@@ -342,7 +342,6 @@ Shows the runner connected to GitHub and listening for jobs.
 
 ![Self Hosted Runner](screenshots/self-hosted-runner.png)
 
-
 ### 3. Maven Build
 
 Shows the successful Maven build and test execution.
@@ -358,13 +357,12 @@ Shows the NoteSphere Docker image pushed to Docker Hub.
 ### 5. Kubernetes Deployment
 
 Shows the NoteSphere deployment and running pods.
-
 ![Kubernetes Deployment](screenshots/kubernetes-deployment.png)
+
 
 ### 6. Application Running in Browser
 
 Shows the NoteSphere application accessible through the Kubernetes NodePort.
-
 ![NoteSphere Application](screenshots/notesphere-application.png)
 ---
 
